@@ -78,13 +78,7 @@ exit /b %rtncode%
 
 
 
-@REM
-@REM
-@REM **********************************************************
-@REM * 使い方 : 
-@REM **********************************************************
-@REM 
-@REM
+
 :Test
 call :IsDecimal %1 res
 if NOT "%errorlevel%"=="0" (
@@ -111,6 +105,7 @@ exit /b 0
 
 
 
+rem 10進数のフォーマット判定 の 本体
 rem ==========================================
 rem 機能 : 
 rem   判定したい変数の内容の
@@ -165,17 +160,16 @@ if "!is_valid!"=="0" (
 @REM  ***      raw の前後のスペースをトリミングする      ***
 @REM  ***************************************************
 
-@REM  echo 前半のスペースをトリミング前のraw="%raw%"
+@REM  echo 前半のスペースをトリミングする前のraw="%raw%"
 for /f "tokens=* delims= " %%A in ("!raw!") do set "raw=%%A"
-@REM  echo 前半のスペースをトリミング後のraw="!raw!"
+@REM  echo 前半のスペースをトリミングした後のraw="!raw!"
 
 :trim_right
 if defined raw if "!raw:~-1!"==" " (
   set "raw=!raw:~0,-1!"
   goto :trim_right
 )
-@REM  echo 前後のスペースをトリミング後のraw="!raw!"
-
+@REM  echo 前後のスペースをトリミングした後のraw="!raw!"
 
 
 rem 先頭のゼロ除去処理
